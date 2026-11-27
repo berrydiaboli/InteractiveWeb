@@ -82,7 +82,6 @@ const factBox =
 document.getElementById(`randomFact`).innerHTML = randomFact[Math.floor(Math.random() * randomFact.length)];
 document.getElementById(`closeFactBox`).onclick = function () {
     document.getElementById(`factbox`).style.display= `none`
-    console.log(`fuck`)
 }
 
 // Shop Button
