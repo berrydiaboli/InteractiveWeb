@@ -1,11 +1,10 @@
 var isLoggedIn = false
 
+// Login Stuff
 function gatherUserData() {
     var username = document.getElementById("username").value;
     var password = document.getElementById("password").value;
-    var userData = 'Name: ' + username + ', Email: ' + password;
-    console.log(userData);  
-    if (username == "test" & password == "test") {
+    if (username == "DavidV" & password == "I<3Plants") {
         document.getElementById(`login`).style.display= `none`
         isLoggedIn = true
     }
@@ -20,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
     gatherUserData();       
 };});
 
-
+// Raw Text
 const TerminalText = `12:34:54 [JOIN] DavidV@plantl0v3r has joined the IRC<br>
                 12:44:38 [JOIN] HarryL@arch has joined the IRC<br>
                 12:54:02 [HarryL@arch ~]$ So, you are back, welcome back.<br>
@@ -30,13 +29,22 @@ const TerminalText = `12:34:54 [JOIN] DavidV@plantl0v3r has joined the IRC<br>
                 13:04:22 [HarryL@arch ~]$ I know I know, just be careful.<br>
                 12:44:38 [JOIN] HarryL@arch has left the IRC`
 
+// Terminal Animation
 var num = 1
 function terminalTextAnim() {
     if (num <= TerminalText.length & isLoggedIn) {
         document.getElementById(`termtext`).innerHTML = TerminalText.slice(0,num++) 
-        console.log(num + TerminalText.length)
         if(num < TerminalText.length){document.getElementById(`termtext`).innerHTML += "▋"}else{document.getElementById(`termtext`).innerHTML += ""}
     }
 }
-
 window.setInterval(terminalTextAnim, 33)
+
+
+// Button Activities
+document.getElementById(`buttonClose`).onclick = function() {
+    window.location.href = `/index.html`;
+}
+
+document.getElementById(`buttonHide`).onclick = function() {
+    document.getElementById(`terminal`).style.display= `none`
+}
